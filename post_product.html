@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management</title>
+  <link rel="stylesheet" href="post_style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header-bar mb-2">
+    <div class="header-title">
+      <h1>Product Management</h1>
+      <p>Create and manage your products</p>
+    </div >
+    <a href="index.html" >
+        <button class="btn-navigation" onclick="navigateToPOS()">
+            POS Screen 
+        </button>
+    </a>
+  </header>
+
+  <main class="main-grid">
+    
+    <section class="panel-card">
+      <div class="panel-header">
+        <h2 id="form-title">Create Product</h2>
+        <p>Enter the product information below</p>
+      </div>
+
+      <form id="product-form" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="edit-product-id" value="">
+
+        <div class="form-group">
+          <label for="product-name">Product Name</label>
+          <input 
+                type="text" 
+                id="product-name" 
+                class="form-control" 
+                placeholder="Enter product name" 
+                required>
+        </div>
+
+        <div class="form-group">
+          <label for="product-category">Category</label>
+          <input 
+                type="text" 
+                id="product-category" 
+                class="form-control" 
+                placeholder="Enter category (e.g. Soft Drink, Food)" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="product-cost">Cost</label>
+            <div class="input-prefix-wrapper">
+              <span>$</span>
+              <input type="number" id="product-cost" class="form-control" placeholder="0.00" step="0.01" min="0" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="product-price">Price</label>
+            <div class="input-prefix-wrapper">
+              <span>$</span>
+              <input type="number" id="product-price" class="form-control" placeholder="0.00" step="0.01" min="0" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="product-image">Product Image URL</label>
+          <input type="url" id="product-image" class="form-control" placeholder="https://example.com/image.jpg" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-cancel" onclick="resetForm()">Cancel</button>
+          <button type="submit" id="btn-submit" class="btn btn-add">Add Product</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel-card">
+      <div class="list-header">
+        <div class="panel-header" style="margin-bottom: 0;">
+          <h2>Product List</h2>
+          <p>Manage all available products</p>
+        </div>
+        <span class="count-badge" id="product-count">0 Products</span>
+      </div>
+
+      <div class="table-container">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th style="width: 10%;">ID</th>
+              <th style="width: 50%;">Product</th>
+              <th style="width: 15%;">Cost</th>
+              <th style="width: 15%;">Price</th>
+              <th style="width: 10%; text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body">
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/product-management.js"></script>
+</body>
+</html>
